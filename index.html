@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>To-do webapp</title>
+    <style>
+           body{
+            display: flex;
+            justify-content: center;
+            background-color: rgb(106, 27, 122);
+           }
+           .todo{
+            text-align: center;
+            width: 400px;
+            height:500px;
+            margin-top: 100px;
+            background-color: aliceblue;
+           }
+           p{
+            font-size: 0.7cm;
+           }
+          .list{
+             background-color: aliceblue;
+             width: 500px;
+             text-align: center;
+             margin-top: 100px;
+             margin-left: 50px;
+             line-height: 50px;
+             border-radius: 20px;
+          }
+           ul{
+            
+            font-size: 1cm;
+            line-height: 30px;
+            font-style: italic;
+          
+           }
+           li{
+            background-color:rgb(255, 246, 246) ;
+            text-align: left;
+            font-size: 0.7cm;
+            color: black;
+            
+           }
+           .complete{
+                background:red;
+                color:white;
+                padding:5px 10px;
+                cursor:pointer;
+           }
+
+            .delete{
+                background:black;
+                color:white;
+                padding:5px 10px;
+                cursor:pointer;
+            }
+            .task{
+                 margin:15px;
+                 padding:10px;
+                 border:1px solid gray;
+                 border-radius:10px;
+                 background-color:white;
+            }
+
+
+
+    </style>
+</head>
+<body>
+    <div class="todo">
+        <p>TO-DO List</p>
+        <input type="text" id="title"  placeholder="Title" style="width: 300px; height: 70px; font-weight: bolder; font-size: 0.6cm; "><br><br>
+        <input type="text" id="des" placeholder="Description" style="height: 100px; font-size: 0.5cm;width: 300px;"><br><br>
+        <input type="datetime-local" id="datetime"  placeholder="Deadline" style="width: 300px; height: 70px;font-size: 0.5cm;"><br><br>
+        <button type="submit" id="submit" style="width:300px;height: 50px; color:black; background-color: greenyellow; font-size: 0.7cm;">SAVE</button>
+    </div>
+    <div class="list">
+        <p style="color: black; font-size: 0.8cm;"> TO-DO List</p>
+    
+        <div id="Dtitle"></div>
+       
+    </div>
+    <script>
+        let submit = document.getElementById('submit');
+let title = document.getElementById('title'); 
+let date = document.getElementById('datetime');
+let des = document.getElementById('des');
+let Dtitle = document.getElementById('Dtitle');
+let button = document.getElementById('buton')
+
+let list = new Array();
+
+
+submit.addEventListener('click', () => {
+if(title.value!="" && des.value!="" && date.value !="")
+   { list.push(title.value);
+    list.push(des.value);
+    list.push(date.value);
+
+   Dtitle.innerHTML += ` <div class="task">
+    <li>
+        <strong>${title.value}</strong><br>
+        ${des.value}<br>
+        ${date.value}
+    </li>
+
+    <button class="complete">Complete</button>
+    <button class="delete">Delete</button>
+    </div> 
+`    ;
+
+    title.value="";
+    des.value="";
+    date.value="";
+}
+else{
+
+    alert('fill the fields');
+
+}
+
+});
+document.addEventListener("click", function(event){
+
+    if(event.target.classList.contains("complete"))
+    {
+        event.target.style.backgroundColor = "green";
+        event.target.innerText = "Completed";
+    }
+
+    if(event.target.classList.contains("delete"))
+    {
+        event.target.parentElement.remove();
+    }
+
+});
+    </script>
+
+    
+    
+</body>
+</html>
